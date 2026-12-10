@@ -895,7 +895,15 @@ void Nemesis::LoadData()
 bool Nemesis::IsBot(Player const* player)
 {
     WorldSession const* session = player ? player->GetSession() : nullptr;
-    return !session || session->IsHeadless();
+    if (!session)
+        return true;
+
+    if constexpr (requires { session->IsHeadless(); })
+        return session->IsHeadless();
+    else if constexpr (requires { session->IsBot(); })
+        return session->IsBot();
+    else
+        return false;
 }
 
 uint8 Nemesis::FinalLevelFor(Player const* player)
