@@ -898,12 +898,17 @@ bool Nemesis::IsBot(Player const* player)
     if (!session)
         return true;
 
-    if constexpr (requires { session->IsHeadless(); })
-        return session->IsHeadless();
-    else if constexpr (requires { session->IsBot(); })
-        return session->IsBot();
-    else
-        return false;
+    auto checkBot = [](auto* s) -> bool
+    {
+        if constexpr (requires { s->IsHeadless(); })
+            return s->IsHeadless();
+        else if constexpr (requires { s->IsBot(); })
+            return s->IsBot();
+        else
+            return false;
+    };
+
+    return checkBot(session);
 }
 
 uint8 Nemesis::FinalLevelFor(Player const* player)
