@@ -45,7 +45,7 @@ public:
 
         static ChatCommandTable commandTable =
         {
-            { "nemesis", nemesisTable },
+            { "nemesishunt", nemesisTable },
         };
 
         return commandTable;

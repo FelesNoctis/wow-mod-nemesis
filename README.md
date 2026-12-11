@@ -93,13 +93,13 @@ entries already in the file keep their numbers.
 
 | Command | Who | What |
 |---|---|---|
-| `.nemesis` | everyone | shows your nemesis, if you have one |
-| `.nemesis start <rare entry> [rank]` | GM | gives you a nemesis from that rare |
-| `.nemesis rank <rank>` | GM | sets its rank |
-| `.nemesis now` | GM | ends its wait and puts it a short way from you |
-| `.nemesis clear` | GM | ends your hunt |
-| `.nemesis endweek` | GM | settles the weekly champion within a minute |
-| `.nemesis reload` | admin | reads the config and the creature table again |
+| `.nemesishunt` | everyone | shows your nemesis, if you have one |
+| `.nemesishunt start <rare entry> [rank]` | GM | gives you a nemesis from that rare |
+| `.nemesishunt rank <rank>` | GM | sets its rank |
+| `.nemesishunt now` | GM | ends its wait and puts it a short way from you |
+| `.nemesishunt clear` | GM | ends your hunt |
+| `.nemesishunt endweek` | GM | settles the weekly champion within a minute |
+| `.nemesishunt reload` | admin | reads the config and the creature table again |
 
 A nemesis doesn't appear to a game master, so use `.gm off` to meet it. Rank 5 drops back to 4
 unless you're within 5 levels of your cap.
